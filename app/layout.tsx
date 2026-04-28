@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import { Footer } from "@/components/Footer";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Red Haven",
+  description: "First sustainable human settlement on Mars — an interactive cinematic system visualization.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className="bg-black">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} bg-black text-white antialiased`}
+      >
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}
